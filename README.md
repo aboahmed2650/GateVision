@@ -1,5 +1,30 @@
 # GateVision
 
+**In development** · Computer vision for gate fee review · Documentation only
+
+## Project evolution
+
+**Stage 1 — Experimental prototype**  
+I started with a simulation to answer a practical question. Can a system distinguish a vehicle that may owe a fee from one that needs no charge? The [original walkthrough](#a-six-vehicle-walkthrough) and [early evaluation](#evaluation) are preserved below.
+
+**Stage 2 — GateVision 2.5 · In development**  
+I’m working on cases where a single image can be misleading. A truck may stop at the gate, a headlight can obscure the cargo bed, and a tarp can hide what’s inside.
+
+| Challenge | Approach under development |
+| --- | --- |
+| A vehicle stops or appears in two cameras | Keep one crossing record and attach extra views as supporting evidence. |
+| Glare hides the load | Compare several frames and locate the cargo bed separately from the cab. |
+| A covered load needs a decision | Flag the estimate for a manager who can review the images and correct it. |
+
+**Next step — Independent validation**  
+I plan to check missed crossings, repeated counts and fee estimates against independent records before considering live use.
+
+The source code, model weights and market footage remain private. This page documents the work in progress.
+
+---
+
+## Original experiment
+
 **Computer vision for reviewing gate fees at a wholesale fruit market in Yemen**
 
 Two pickups can look almost identical from the front. One brings fruit into the market and leaves empty. The other carries a purchase out. Counting both vehicles tells a manager very little about how much the gate should have collected.
